@@ -66,9 +66,12 @@ p{margin:0}
 /* hero */
 .hero{padding-block:72px 88px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:-30% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,color-mix(in srgb,var(--azul) 35%,transparent),transparent 65%);pointer-events:none}
-.hero-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;position:relative;z-index:1}
+.hero-faixa{display:grid;grid-template-columns:1.4fr 1fr;gap:28px 48px;margin-top:44px;padding-top:32px;border-top:1px solid var(--linha);position:relative;z-index:1}
+.hero-faixa>*{min-width:0}
 .hero-grade>*{min-width:0}
-.hero-txt{display:grid;gap:22px}
+.hero-txt{display:grid;gap:22px;align-content:start}
+.hero h1{font-size:clamp(2rem,3.7vw,3.1rem)}
 .hero h1 em{font-style:normal;color:var(--ciano)}
 .dores{display:flex;flex-wrap:wrap;gap:8px}
 .dores span{font-size:.85rem;padding:7px 12px;border-radius:999px;border:1px solid var(--linha);color:var(--texto);background:var(--noite-2)}
@@ -77,6 +80,8 @@ p{margin:0}
 
 /* terminal */
 .terminal{background:#02070d;border:1px solid var(--linha);border-radius:14px;box-shadow:0 30px 80px -30px color-mix(in srgb,var(--ciano) 40%,transparent);overflow:hidden;animation:flutua 7s ease-in-out infinite}
+.hero-grade>.terminal{align-self:center}
+.hero-grade>.terminal pre{font-size:.86rem;line-height:1.95;padding:26px 24px}
 .terminal .barra{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--linha);align-items:center}
 .terminal .barra i{width:11px;height:11px;border-radius:50%;background:#2a3b50}
 .terminal .barra b{margin-left:8px;font:500 .75rem var(--f-mono);color:var(--suave)}
@@ -154,8 +159,14 @@ footer .trilho{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-betwee
 .wa{background:#25d366;color:#04140a}
 .wa:hover{background:#4be07f}
 
+@media (max-width:1100px){
+  .hero-grade>.terminal pre{font-size:.78rem;padding:22px 18px}
+}
 @media (max-width:960px){
-  .hero-grade,.cta{grid-template-columns:1fr}
+  .hero-grade,.hero-faixa,.cta{grid-template-columns:1fr}
+  .hero-faixa{margin-top:32px;padding-top:24px}
+  .hero-grade>.terminal{align-self:start}
+  .hero-grade>.terminal pre{font-size:.8rem;line-height:1.75;padding:16px 18px}
   .g3,.g4{grid-template-columns:1fr 1fr}
   .numeros{grid-template-columns:1fr 1fr}
 }
@@ -189,14 +200,6 @@ footer .trilho{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-betwee
       <span class="olho">Empresas e prefeituras · Interior de São Paulo</span>
       <h1>Primeiro entendemos o problema. <em>Depois</em> escolhemos a ferramenta, com ou sem IA.</h1>
       <p class="lead">Uma consultoria que começa ouvindo como o seu negócio funciona de verdade e só depois propõe solução. Às vezes é um agente de IA no WhatsApp. Às vezes é um processo mais simples, uma planilha bem feita ou uma conversa com a equipe. Você paga pelo resultado, não pela tecnologia.</p>
-      <div>
-        <p class="nota" style="margin-bottom:10px">Onde costuma doer:</p>
-        <div class="dores"><span>WhatsApp que não para</span><span>Pedido que se perde</span><span>Cliente que falta e não avisa</span><span>Planilha que ninguém atualiza</span><span>Retrabalho no balcão</span><span>Dono que não sabe a margem</span></div>
-      </div>
-      <div>
-        <p class="nota" style="margin-bottom:10px">Para quem atendemos:</p>
-        <div class="dores segmentos"><span>Padarias</span><span>Lanchonetes e restaurantes</span><span>Oficinas</span><span>Escritórios</span><span>Consultórios e clínicas</span><span>Salões e estética</span><span>Comércio de bairro</span><span>Prefeituras</span></div>
-      </div>
       <div class="acoes"><a class="btn prim" href="#contato">Agendar a conversa de descoberta</a><a class="btn sec" href="#metodo">Ver o método</a></div>
       <p class="nota">A primeira conversa é gratuita e não tem proposta comercial: é só para entender.</p>
     </div>
@@ -215,6 +218,18 @@ footer .trilho{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-betwee
 <span class="t-ped">▶ Etapa 3</span> Pedro · PDF com cabeçalho ExplicAI
 <span class="t-q">?</span> Posso salvar no seu Drive? <span class="t-dim">[Sim] [Não]</span></pre>
     </div>
+  </div>
+  <div class="trilho">
+  <div class="hero-faixa">
+    <div>
+      <p class="nota" style="margin-bottom:10px">Onde costuma doer:</p>
+      <div class="dores"><span>WhatsApp que não para</span><span>Pedido que se perde</span><span>Cliente que falta e não avisa</span><span>Planilha que ninguém atualiza</span><span>Retrabalho no balcão</span><span>Dono que não sabe a margem</span></div>
+    </div>
+    <div>
+      <p class="nota" style="margin-bottom:10px">Para quem atendemos:</p>
+      <div class="dores segmentos"><span>Padarias</span><span>Lanchonetes e restaurantes</span><span>Oficinas</span><span>Escritórios</span><span>Consultórios e clínicas</span><span>Salões e estética</span><span>Comércio de bairro</span><span>Prefeituras</span></div>
+    </div>
+  </div>
   </div>
 </header>
 
